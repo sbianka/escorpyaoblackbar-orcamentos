@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EscorpyaoBlackBar | Orçamento</title>
+
+<style>
+
+:root {
+    --preto: #080808;
+    --preto-card: #121212;
+    --dourado: #d4af37;
+    --dourado-claro: #f1d77a;
+    --vermelho: #b5121b;
+    --branco: #f5f3ed;
+    --cinza: #aaa69d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--preto);
+    color: var(--branco);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+    width: min(920px, 92%);
+    margin: auto;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(212,175,55,0.12),
+            transparent 45%
+        ),
+        #080808;
+
+    padding: 60px 0;
+}
+
+.simbolo {
+    font-size: 70px;
+    margin-bottom: 10px;
+}
+
+.logo-texto {
+    color: var(--dourado-claro);
+    font-size: clamp(38px, 8vw, 70px);
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.linha {
+    width: 80px;
+    height: 3px;
+    background: var(--vermelho);
+    margin: 22px auto;
+}
+
+.slogan {
+    font-size: clamp(18px, 3vw, 26px);
+    margin-bottom: 15px;
+}
+
+.descricao {
+    max-width: 650px;
+    margin: auto;
+    color: var(--cinza);
+    font-size: 17px;
+}
+
+.botao {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 17px 30px;
+
+    background: linear-gradient(
+        135deg,
+        var(--dourado-claro),
+        var(--dourado)
+    );
+
+    color: #111;
+    text-decoration: none;
+    font-weight: bold;
+
+    border-radius: 8px;
+
+    transition: 0.3s;
+}
+
+.botao:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(212,175,55,0.2);
+}
+
+/* SEÇÕES */
+
+section {
+    padding: 75px 0;
+    border-top: 1px solid rgba(212,175,55,0.15);
+}
+
+.titulo {
+    text-align: center;
+    color: var(--dourado-claro);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    text-align: center;
+    color: var(--cinza);
+    margin-bottom: 35px;
+}
+
+/* SERVIÇOS */
+
+.servicos {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(210px, 1fr));
+
+    gap: 18px;
+}
+
+.card {
+    background: var(--preto-card);
+    border: 1px solid rgba(212,175,55,0.2);
+
+    border-radius: 14px;
+
+    padding: 25px;
+
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--dourado);
+}
+
+.card h3 {
+    color: var(--dourado-claro);
+}
+
+.card p {
+    color: var(--cinza);
+}
+
+/* FORMULÁRIO */
+
+.formulario {
+    max-width: 800px;
+    margin: auto;
+}
+
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.campo label {
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border-radius: 8px;
+
+    border: 1px solid #403d36;
+
+    background: #111;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+
+    outline: none;
+
+    border-color: var(--dourado);
+}
+
+textarea {
+
+    min-height: 130px;
+
+    resize: vertical;
+}
+
+/* CHECKBOX */
+
+.checkboxes {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-top: 10px;
+}
+
+.checkbox {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    background: #111;
+
+    border: 1px solid #38352f;
+
+    padding: 13px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.checkbox input {
+
+    width: auto;
+
+}
+
+/* BOTÃO FORM */
+
+.botao-enviar {
+
+    width: 100%;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    margin-top: 10px;
+}
+
+.aviso {
+
+    color: #85827b;
+
+    font-size: 13px;
+
+    margin-top: 15px;
+
+    text-align: center;
+}
+
+/* FOOTER */
+
+footer {
+
+    text-align: center;
+
+    padding: 35px 20px;
+
+    border-top:
+        1px solid
+        rgba(212,175,55,0.15);
+
+    color: #777;
+
+}
+
+.vermelho {
+    color: var(--vermelho);
+}
+
+/* CELULAR */
+
+@media (max-width: 650px) {
+
+    .grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .checkboxes {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .hero {
+
+        min-height: 85vh;
+
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+<div class="container">
+
+<div class="simbolo">
+🦂🍸
+</div>
+
+<h1 class="logo-texto">
+EscorpyaoBlackBar
+</h1>
+
+<div class="linha"></div>
+
+<div class="slogan">
+O bar que transforma eventos em experiências.
+</div>
+
+<p class="descricao">
+
+Bartenders, drinks e estrutura para levar
+uma experiência marcante ao seu evento.
+
+</p>
+
+<a
+href="#orcamento"
+class="botao"
+>
+
+SOLICITAR ORÇAMENTO
+
+</a>
+
+</div>
+
+</header>
+
+
+
+<!-- SERVIÇOS -->
+
+<section>
+
+<div class="container">
+
+<h2 class="titulo">
+Nossos Serviços
+</h2>
+
+<p class="subtitulo">
+Escolha a experiência ideal para o seu evento.
+</p>
+
+
+<div class="servicos">
+
+
+<div class="card">
+
+<h3>
+🍸 Bartender
+</h3>
+
+<p>
+
+Profissionais preparados para
+preparar e servir drinks durante
+o seu evento.
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+🥃 Bar personalizado
+</h3>
+
+<p>
+
+Estrutura e atendimento adaptados
+ao estilo e às necessidades da
+sua festa.
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+🍹 Drinks personalizados
+</h3>
+
+<p>
+
+Drinks pensados para combinar
+com a proposta e personalidade
+do seu evento.
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+🎉 Eventos
+</h3>
+
+<p>
+
+Atendimento para aniversários,
+casamentos, festas corporativas,
+formaturas e outros eventos.
+
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ORÇAMENTO -->
+
+<section id="orcamento">
+
+<div class="container">
+
+<h2 class="titulo">
+🦂 Solicite seu orçamento
+</h2>
+
+<p class="subtitulo">
+
+Preencha as informações abaixo.
+Sua solicitação será enviada diretamente
+para o WhatsApp da EscorpyaoBlackBar.
+
+</p>
+
+
+<form
+id="formulario"
+class="formulario"
+>
+
+
+<div class="grid">
+
+
+<div class="campo">
+
+<label>
+Nome
+</label>
+
+<input
+id="nome"
+type="text"
+placeholder="Seu nome"
+required
+>
+
+</div>
+
+
+
+<div class="campo">
+
+<label>
+WhatsApp
+</label>
+
+<input
+id="whatsapp"
+type="tel"
+placeholder="(11) 99999-9999"
+required
+>
+
+</div>
+
+
+
+<div class="campo">
+
+<label>
+E-mail
+</label>
+
+<input
+id="email"
+type="email"
+placeholder="seuemail@email.com"
+>
+
+</div>
+
+
+
+<div class="campo">
+
+<label>
+Data do evento
+</label>
+
+<input
+id="data"
+type="date"
+required
+>
+
+</div>
+
+
+
+<div class="campo">
+
+<label>
+Horário
+</label>
+
+<input
+id="horario"
+type="time"
+>
+
+</div>
+
+
+
+<div class="campo">
+
+<label>
+Quantidade de convidados
+</label>
+
+<input
+id="convidados"
+type="number"
+min="1"
+placeholder="Ex: 100"
+>
+
+</div>
+
+
+</div>
+
+
+
+<div
+class="campo"
+style="margin-top:18px;"
+>
+
+<label>
+Local do evento
+</label>
+
+<input
+id="local"
+type="text"
+placeholder="Informe o local"
+>
+
+</div>
+
+
+
+<div
+class="campo"
+style="margin-top:18px;"
+>
+
+<label>
+Tipo de evento
+</label>
+
+<select id="tipo">
+
+<option value="">
+Selecione
+</option>
+
+<option>
+Aniversário
+</option>
+
+<option>
+Casamento
+</option>
+
+<option>
+Evento corporativo
+</option>
+
+<option>
+Formatura
+</option>
+
+<option>
+Festa
+</option>
+
+<option>
+Outro
+</option>
+
+</select>
+
+</div>
+
+
+
+<div
+class="campo"
+style="margin-top:18px;"
+>
+
+<label>
+Serviços desejados
+</label>
+
+
+<div class="checkboxes">
+
+
+<label class="checkbox">
+
+<input
+type="checkbox"
+value="Bartender"
+>
+
+Bartender
+
+</label>
+
+
+<label class="checkbox">
+
+<input
+type="checkbox"
+value="Bar personalizado"
+>
+
+Bar personalizado
+
+</label>
+
+
+<label class="checkbox">
+
+<input
+type="checkbox"
+value="Drinks personalizados"
+>
+
+Drinks personalizados
+
+</label>
+
+
+<label class="checkbox">
+
+<input
+type="checkbox"
+value="Estrutura"
+>
+
+Estrutura
+
+</label>
+
+
+<label class="checkbox">
+
+<input
+type="checkbox"
+value="Outros"
+>
+
+Outros
+
+</label>
+
+
+</div>
+
+</div>
+
+
+
+<div
+class="campo"
+style="margin-top:18px;"
+>
+
+<label>
+Observações
+</label>
+
+<textarea
+id="observacoes"
+placeholder="Conte um pouco sobre seu evento..."
+></textarea>
+
+</div>
+
+
+
+<p class="aviso">
+
+O envio da solicitação não representa
+a confirmação do evento ou do valor final.
+
+</p>
+
+
+
+<button
+type="submit"
+class="botao botao-enviar"
+>
+
+ENVIAR SOLICITAÇÃO PELO WHATSAPP
+
+</button>
+
+
+</form>
+
+</div>
+
+</section>
+
+
+
+<footer>
+
+<strong>
+EscorpyaoBlackBar
+</strong>
+
+<br>
+
+Eventos e experiências
+
+<br><br>
+
+<span class="vermelho">
+🦂
+</span>
+
+</footer>
+
+
+
+<script>
+
+document
+.getElementById("formulario")
+.addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+
+const nome =
+document.getElementById("nome").value;
+
+const whatsapp =
+document.getElementById("whatsapp").value;
+
+const email =
+document.getElementById("email").value;
+
+const data =
+document.getElementById("data").value;
+
+const horario =
+document.getElementById("horario").value;
+
+const convidados =
+document.getElementById("convidados").value;
+
+const local =
+document.getElementById("local").value;
+
+const tipo =
+document.getElementById("tipo").value;
+
+const observacoes =
+document.getElementById("observacoes").value;
+
+
+const servicos =
+[
+...document.querySelectorAll(
+'.checkbox input:checked'
+)
+]
+.map(
+item => item.value
+)
+.join(", ");
+
+
+const mensagem =
+
+`Olá! Gostaria de solicitar um orçamento para meu evento.
+
+Nome: ${nome}
+
+WhatsApp: ${whatsapp}
+
+E-mail: ${email || "Não informado"}
+
+Data do evento: ${data}
+
+Horário: ${horario || "Não informado"}
+
+Quantidade de convidados: ${convidados || "Não informado"}
+
+Local: ${local || "Não informado"}
+
+Tipo de evento: ${tipo || "Não informado"}
+
+Serviços desejados: ${servicos || "Não informado"}
+
+Observações: ${observacoes || "Nenhuma"}`;
+
+
+const numero =
+"5511979932701";
+
+
+const url =
+"https://wa.me/"
++
+numero
++
+"?text="
++
+encodeURIComponent(mensagem);
+
+
+window.open(
+url,
+"_blank"
+);
+
+});
+
+</script>
+
+
+</body>
+</html>
